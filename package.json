@@ -43,7 +43,6 @@
     "vite-plugin-devtools-json": "^1.0.0"
   },
   "dependencies": {
-    "bits-ui": "^2.14.2",
-    "svelte-material-ui": "^8.0.3"
+    "bits-ui": "^2.14.2"
   }
 }
