@@ -15,6 +15,20 @@
 	let editMode = false;
 	let tempUser = { ...user };
 	
+	// 将图片路径转换为对应的图标
+	function getAvatarIcon(avatarPath) {
+		if (!avatarPath || typeof avatarPath !== 'string') return '👤';
+		
+		// 如果是图片路径，根据路径特征返回对应的图标
+		if (avatarPath.includes('admin')) return '👑';
+		if (avatarPath.includes('user1')) return '👨';
+		if (avatarPath.includes('user2')) return '👩';
+		if (avatarPath.includes('user')) return '👤';
+		
+		// 默认返回用户图标
+		return '👤';
+	}
+	
 	onMount(() => {
 		// 从localStorage读取用户信息
 		if (typeof window !== 'undefined') {
@@ -98,7 +112,16 @@
 		<div class="profile-card">
 			<div class="avatar-section">
 				<div class="avatar-display">
-					<span class="avatar">{user.avatar}</span>
+					{#if user.avatar && user.avatar !== '👤'}
+						<img 
+							class="avatar" 
+							src={user.avatar} 
+							alt="用户头像"
+							onerror={(e) => e.target.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'><circle cx='32' cy='32' r='32' fill='%23ccc'/></svg>`}
+						/>
+					{:else}
+						<span class="avatar">{user.avatar}</span>
+					{/if}
 					{#if editMode}
 						<button class="avatar-change-btn" on:click={handleAvatarChange}>
 							更换头像
