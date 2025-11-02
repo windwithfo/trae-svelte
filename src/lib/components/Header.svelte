@@ -1,6 +1,7 @@
 <script>
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
+	import { logout } from '$lib/stores/auth';
 	
 	let user = {
 		name: '访客',
@@ -44,11 +45,8 @@
 	}
 	
 	function handleLogout() {
-		// 清除localStorage中的用户信息
-		if (typeof window !== 'undefined') {
-			localStorage.removeItem('user');
-			localStorage.removeItem('token');
-		}
+		// 使用认证store的logout函数
+		logout();
 		
 		// 跳转到登录页面
 		goto('/login');

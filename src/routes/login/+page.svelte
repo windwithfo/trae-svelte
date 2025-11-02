@@ -1,6 +1,7 @@
 <script>
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
+	import { login } from '$lib/stores/auth';
 	
 	let email = '';
 	let password = '';
@@ -28,9 +29,8 @@
 			const result = await response.json();
 			
 			if (result.success) {
-				// 存储用户信息和token到localStorage
-				localStorage.setItem('user', JSON.stringify(result.data.user));
-				localStorage.setItem('token', result.data.token);
+				// 使用认证store的login函数
+				login(result.data.user, result.data.token);
 				
 				// 跳转到首页
 				goto('/');
