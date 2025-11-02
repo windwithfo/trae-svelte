@@ -3,6 +3,7 @@
 	const menuItems = [
 		{ id: 'dashboard', label: '仪表板', icon: '📊', href: '/' },
 		{ id: 'users', label: '用户管理', icon: '👥', href: '/users' },
+		{ id: 'system', label: '系统管理', icon: '🛠️', href: '/system' },
 		{ id: 'settings', label: '系统设置', icon: '⚙️', href: '/settings' },
 		{ id: 'reports', label: '报表统计', icon: '📈', href: '/reports' },
 		{ id: 'help', label: '帮助中心', icon: '❓', href: '/help' }
