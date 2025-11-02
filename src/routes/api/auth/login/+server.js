@@ -1,6 +1,7 @@
-import { json } from '@sveltejs/kit';
+import { json, redirect } from '@sveltejs/kit';
 import fs from 'fs';
 import path from 'path';
+import { serialize } from 'cookie';
 
 /**
  * 用户登录API接口
@@ -38,15 +39,25 @@ export async function POST({ request }) {
     
     // 返回用户信息（不包含密码）
     const { password: _, ...userInfo } = user;
-    
+    const token = generateToken(user.id);
+
+    // 设置cookie
+    const headers = new Headers();
+    headers.append('Set-Cookie', serialize('token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60 * 60 * 24, // 24小时
+      path: '/'
+    }));
+
     return json({
       success: true,
       message: '登录成功',
       data: {
         user: userInfo,
-        token: generateToken(user.id)
+        token
       }
-    });
+    }, { headers });
     
   } catch (error) {
     console.error('登录接口错误:', error);
